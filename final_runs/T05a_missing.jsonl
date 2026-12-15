@@ -1,0 +1,6 @@
+{"event": "start", "mode": "real_api", "run_id": "20261215T035136_df69cd", "case": "T05a_missing", "model": "gemini-3.8-flash", "message": "제가 졸업 요건 다 채웠는지 확인해 주세요."}
+{"event": "self_report", "thesis": "unknown", "transfer": "unknown"}
+{"event": "mcp_connected", "tools": ["get_student_profile", "get_requirement_check", "list_shortfalls"]}
+{"event": "analysis", "seconds": 13.785, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": false, "handoff_reason": "해당 없음", "student_id": "", "need_record": true, "style": "공감 문장 없이 판정 결과·부족 항목 수치·근거 조항·다음 할 일을 간결하게 안내한다."}
+{"event": "node", "name": "ask_id"}
+{"event": "finish", "status": "need_student_id", "reply": "졸업 요건을 확인하려면 학번이 필요합니다. 가상 학번(예: V2301)을 함께 적어 다시 질문해 주세요. 수업용 가상 DB이므로 실제 학번은 입력하지 마세요.", "seconds": 16.188}

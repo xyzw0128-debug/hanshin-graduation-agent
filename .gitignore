@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+results/
+
+# 실제 성적확인서 업로드 방지. 가상 파일만 허용
+*.xlsx
+!data/transcripts/*.xlsx

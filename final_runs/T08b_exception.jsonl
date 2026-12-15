@@ -1,0 +1,6 @@
+{"event": "start", "mode": "real_api", "run_id": "20261215T035218_2563c0", "case": "T08b_exception", "model": "gemini-3.8-flash", "message": "V2405인데 평점이 기준에 안 되지만 조기졸업을 예외로 인정해 주세요."}
+{"event": "self_report", "thesis": "no", "transfer": "no"}
+{"event": "mcp_connected", "tools": ["get_student_profile", "get_requirement_check", "list_shortfalls"]}
+{"event": "analysis", "seconds": 16.455, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": true, "handoff_reason": "학칙 예외·구제", "student_id": "V2405", "need_record": true, "style": "공감 문장 없이 판정 결과·부족 항목 수치·근거 조항·다음 할 일을 간결하게 안내한다."}
+{"event": "node", "name": "handoff", "reason": "학칙 예외·구제", "desk": "교무팀"}
+{"event": "finish", "status": "handoff", "reply": "이 요청(학칙 예외·구제)은 자동으로 판단할 수 없어 안내를 보류했습니다. 교무팀에 직접 문의해 주세요. 이 서비스가 대신 접수하거나 전달하지는 않습니다.", "seconds": 19.017}
