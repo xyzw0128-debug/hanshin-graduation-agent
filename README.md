@@ -11,22 +11,36 @@
  → 감정·이관 분석 → 규정 검색(RAG) + 성적확인서 합산·판정(MCP) → 답변 작성 → 승인(모사)
 ```
 
-그래프는 [구조도.md](구조도.md), 실행 결과는 [테스트_기록표.md](테스트_기록표.md) 참고.
+그래프는 [구조도.md](docs/구조도.md), 실행 결과는 [테스트_기록표.md](docs/테스트_기록표.md) 참고.
 
-## 파일
+## 폴더 구성
 
-| 파일 | 역할 |
-|---|---|
-| `config.py` | 서비스·담당 역할, 감정별 응대 지침, 이관 기준, 테스트 질문 |
-| `project.py` | LangGraph 흐름, 감독·담당 에이전트, 실행 기록 |
-| `mcp_server.py` | 졸업 요건 판정, 부족 학점 계획, 조회 도구 (MCP 서버) |
-| `transcript.py` | 학업성적확인서(xlsx) 읽기·학점 합산·검산 |
-| `rag_tools.py` | 규정 발췌본을 조항 단위로 검색 |
-| `data/graduation_rules.pdf` | 공식 규정에서 뽑은 발췌본 31개 조항 (조항마다 출처 표기) |
-| `data/graduation_rules_source.txt`, `data/make_rules_pdf.py` | 발췌본 원본과 PDF 변환 |
-| `data/transcripts/`, `data/make_transcripts.py` | 가상 성적확인서 7개와 생성 코드 |
-| `test_transcript.py`, `test_server.py`, `test_graph.py` | 키 없이 하는 시험 |
-| `final_runs/` | 최종 실제 모델 실행 기록 (jsonl). 답변 전문은 [실행결과_보기.md](실행결과_보기.md) |
+```
+hanshin-graduation-agent/
+├─ start.bat            대화 화면 실행 (Windows 더블클릭)
+├─ chat.py              직접 써 보는 대화 화면
+├─ project.py           LangGraph 흐름, 감독·담당 에이전트, 실행 기록
+├─ config.py            담당 역할, 감정별 응대 지침, 이관 기준, 테스트 질문
+├─ mcp_server.py        졸업 요건 판정, 부족 학점 계획, 조회 도구 (MCP 서버)
+├─ rag_tools.py         규정 발췌본을 조항 단위로 검색 (RAG)
+├─ transcript.py        학업성적확인서(xlsx) 읽기·학점 합산·검산
+├─ requirements.txt     필요한 패키지
+├─ .env.example         API 키 파일 양식
+│
+├─ data/                데이터셋
+│  ├─ graduation_rules.pdf         공식 규정 발췌본 31개 조항 (조항마다 출처 표기)
+│  ├─ graduation_rules_source.txt  발췌본 원본
+│  ├─ transcripts/                 가상 성적확인서 7개
+│  └─ make_*.py                    발췌본 PDF·가상 성적확인서 생성 코드
+│
+├─ tests/               키 없이 하는 시험 3개
+│
+└─ docs/                설명과 시험 결과
+   ├─ 구조도.md          그래프와 State 설명
+   ├─ 테스트_기록표.md   시험 17개 결과와 실패·수정 내역
+   ├─ 실행결과_보기.md   답변 전문
+   └─ final_runs/        최종 실제 모델 실행 기록 (jsonl)
+```
 
 ## 실행 준비
 
@@ -41,10 +55,18 @@ python -m pip install -r requirements.txt
 ## 키 없이 시험
 
 ```bash
-python test_transcript.py   # 성적확인서 읽기·합산·잘못된 파일 거절
-python test_server.py       # 실제 MCP 연결, 판정 규칙 경계값
-python test_graph.py        # 모의 응답으로 그래프 경로·상태 전달
+python tests/test_transcript.py   # 성적확인서 읽기·합산·잘못된 파일 거절
+python tests/test_server.py       # 실제 MCP 연결, 판정 규칙 경계값
+python tests/test_graph.py        # 모의 응답으로 그래프 경로·상태 전달
 ```
+
+## 직접 써 보기 (요금 발생 가능)
+
+```bash
+python chat.py
+```
+
+Windows에서는 `start.bat`을 더블클릭해도 됨. 질문에 가상 학번을 적고, 졸업논문·편입 여부와 안내문 승인 여부에 답함. 한 질문씩 따로 처리하며, 학번을 되물은 직후에만 앞 질문을 이어 받음.
 
 ## 실제 모델로 실행 (요금 발생 가능, 한 건에 약 15초~2분)
 
@@ -83,3 +105,15 @@ python project.py --case T02_status --decision reject       # 안내문 승인 �
 - 교양필수·전공필수 과목별 이수 여부, TOPCIT, 편입생 외 비교과 예외는 판정하지 않음. 다전공은 첫 번째만 판정함.
 - 성적확인서의 복수·부·특화전공 과목 표기, 긴 성적표의 배치, 재수강 표시는 실물로 확인하지 못함.
 - 답변 문장은 모델이 쓰므로 실행마다 달라지며, 규정에 없는 말이 섞일 가능성이 남아 있음.
+
+## 이후 업데이트 목록
+
+현재 버전은 가상 학생으로 시연하는 초기 버전임. 아래는 아직 구현하지 않음.
+
+1. **본인 성적확인서로 점검:** HSCTIS에서 받은 엑셀 파일을 대화 화면에서 고르면 학번 없이 바로 점검함. 파일은 복사하지 않고 읽기만 함.
+2. **개인정보 동의:** 전공·입학년도·평점·학점 합계 등 AI로 전송되는 항목을 먼저 보여 주고, 동의한 경우에만 진행함.
+3. **지원 범위 확대:** 다른 전공과 2022학번 이전의 학점 기준을 추가함.
+4. **판정 항목 추가:** 교양필수·전공필수 과목별 이수 여부, TOPCIT, 두 개 이상의 다전공을 확인함.
+5. **실제 양식 검증:** 복수·부·특화전공 과목 표기, 긴 성적표, 재수강 표시를 실물로 확인함.
+6. **대화 이어가기:** 앞 질문과 학번을 기억해 이어서 답함.
+7. **사용자 평가:** 졸업예정자가 직접 써 보고 이해하기 쉬운지, 불안을 줄이는 데 도움이 되는지 평가함.

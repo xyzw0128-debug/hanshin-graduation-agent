@@ -1,5 +1,8 @@
 """실제 LangGraph + 정해진 모의 응답 시험. API·RAG·모델 품질 검증이 아님."""
 import asyncio
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # 상위 폴더의 코드를 불러옴
 from types import SimpleNamespace
 from langchain_core.messages import AIMessage, ToolMessage
 from langchain_core.runnables import RunnableLambda

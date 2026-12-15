@@ -245,7 +245,7 @@ def ask_student(args, message):
     preset = {} if args.message else config.CASE_ANSWERS.get(args.case, {})
     # 직접 입력한 질문에 학번이 있을 때만 물음. 규정만 묻는 질문에는 묻지 않음
     interactive = bool(args.message) and bool(find_student_id(message)) and sys.stdin.isatty()
-    words = {"예": "yes", "네": "yes", "y": "yes", "아니오": "no", "아니요": "no", "n": "no", "모름": "unknown", "": "unknown"}
+    words = {"예": "yes", "네": "yes", "응": "yes", "y": "yes", "아니오": "no", "아니요": "no", "아니": "no", "n": "no", "몰라": "unknown", "모름": "unknown", "": "unknown"}
     for key, question in config.SELF_QUESTIONS.items():
         answers[key] = answers[key] or preset.get(key)
         while interactive and answers[key] is None:

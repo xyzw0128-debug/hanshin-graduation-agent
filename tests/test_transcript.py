@@ -1,6 +1,8 @@
 """성적확인서 읽기 시험. 가상 파일만 사용. 모델·키 사용 없음."""
+import sys
 import tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # 상위 폴더의 코드를 불러옴
 from openpyxl import Workbook, load_workbook
 from data.make_transcripts import STUDENTS, OUT
 from transcript import TranscriptError, read_transcript

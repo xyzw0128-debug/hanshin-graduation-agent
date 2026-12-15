@@ -1,5 +1,5 @@
 """학생 수정 ④: 한신대 졸업 요건 점검용 가상 학생 DB·판정 서버.
-직접 실행하지 않음. project.py 또는 test_server.py가 실제 MCP 연결로 띄움.
+직접 실행하지 않음. project.py 또는 tests/test_server.py가 실제 MCP 연결로 띄움.
 
 - 모든 학생은 가상 데이터임. 실제 개인정보·HSCTIS 연동 없음.
 - 학점·충족 판정은 이 서버 코드가 계산함. 에이전트(LLM)는 계산하지 않고 결과만 전달함.
@@ -19,7 +19,7 @@ AS_OF = "2026-12-01"  # 재현을 위한 가상 조회 기준일
 
 # ── 규정 상수 ─────────────────────────────────────────────
 # 출처: ../../규정원문/ 에 저장한 원문(2026-12-15 규정관리시스템 열람). 규정이 개정되면
-# data/ 발췌본과 이 값을 함께 고치고 test_server.py로 점검함.
+# data/ 발췌본과 이 값을 함께 고치고 tests/test_server.py로 점검함.
 RULES_REVISION = ("학칙 2026.11.24 / 학사내규 2026.05.04 / 교육과정내규 2026.11.04 / "
                   "비교과 내규 2026.05.09 / 특화전공 시행세칙 2026.11.06 개정 기준")
 GRAD_CREDITS = 130        # 졸업 최소 이수학점 (학사내규 별표 1-23~1-26, 2015학번 이후)
@@ -271,4 +271,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     for student in STUDENTS.values():  # 한 실행 = 학생 한 명의 상담
         student.update(thesis_passed=answer[args.thesis], transfer=answer[args.transfer])
-    mcp.run(show_banner=False)
+    mcp.run(show_banner=False, log_level="ERROR")

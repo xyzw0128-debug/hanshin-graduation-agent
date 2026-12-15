@@ -2,11 +2,13 @@
 import asyncio
 import copy
 import json
+import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # 상위 폴더의 코드를 불러옴
 from fastmcp.client.transports import PythonStdioTransport
 from langchain.mcp import MCPAdapter
 
-SERVER = Path(__file__).parent / "mcp_server.py"
+SERVER = Path(__file__).resolve().parent.parent / "mcp_server.py"
 
 
 def unpack(result):
