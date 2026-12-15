@@ -77,6 +77,24 @@ async def main():
     assert "__interrupt__" in out and "조회 없음" in out["reply"]
     tests += 1
 
+    # 앞 학번 이어 쓰기: 본인 기록 질문에만 쓰고, 새 학번·규정 질문·이관에는 쓰지 않음
+    for need, reason, message, expected in [(True, config.NO_HANDOFF, "졸업 못 할까 봐 불안해요", "V2302"),
+                                            (True, config.NO_HANDOFF, "V2303인데 졸업 가능한가요?", "V2303"),
+                                            (False, config.NO_HANDOFF, "교양 상한은?", ""),
+                                            (True, next(iter(config.HANDOFF_ROUTES)), "번복해 주세요", "")]:
+        asked = []
+
+        async def record(text):
+            asked.append(text)
+            return "[모의 문서]", []
+
+        graph = build_graph(analysis(need_record=need, handoff_reason=reason), record, echo, Log())
+        out = await graph.ainvoke({"message": message, "last_student_id": "V2302"}, cfg(f"carry-{message}"))
+        assert out["student_id"] == expected
+        assert asked == ([] if reason != config.NO_HANDOFF else
+                         [f"학번은 V2302입니다. {message}"] if expected == "V2302" else [message])
+        tests += 1
+
     # 학번 추출과 도구 반환값 추출
     assert find_student_id("학번은 v2301입니다") == "V2301"
     assert find_student_id("V23011") == find_student_id("202400000") == find_student_id("없음") == ""
@@ -84,7 +102,7 @@ async def main():
                 ToolMessage([{"type": "text", "text": '{"b": 2}'}], name="y", tool_call_id="2")]
     assert server_results(messages) == [{"tool": "x", "result": {"a": 1}}, {"tool": "y", "result": {"b": 2}}]
     tests += 1
-    print(f"PASS {tests}건: 실제 그래프의 상태 전달·승인·거절·이관 4유형·학번 누락·규정 질문·값 추출. 실제 API 검증 아님.")
+    print(f"PASS {tests}건: 실제 그래프의 상태 전달·승인·거절·이관 4유형·학번 누락·규정 질문·앞 학번 이어 쓰기·값 추출. 실제 API 검증 아님.")
 
 
 if __name__ == "__main__":

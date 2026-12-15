@@ -82,13 +82,14 @@ def read_transcript(path):
             if term is None or m is None:
                 raise TranscriptError("학기 또는 학점을 읽지 못한 과목이 있음")
             credit, grade = float(m.group(2)), cells[3] if len(cells) > 3 else ""
+            counted = not m.group(1) and (terms[term] or grade not in ("F", "NP"))  # 졸업학점에 들어가는 과목
             if m.group(1):  # 괄호 학점은 졸업학점에 포함되지 않음 (확인서 범례)
                 excluded += credit
             elif terms[term]:
                 doing[CATEGORY[cells[0]]] = doing.get(CATEGORY[cells[0]], 0) + credit
-            elif grade not in ("F", "NP"):
+            elif counted:
                 done[CATEGORY[cells[0]]] = done.get(CATEGORY[cells[0]], 0) + credit
-            if not m.group(1) and cells[1][:2] in ("KJ", "KS") and CATEGORY[cells[0]] == "교양":
+            if counted and cells[1][:2] in ("KJ", "KS") and CATEGORY[cells[0]] == "교양":
                 license_credits += credit
     if not terms:
         raise TranscriptError("학기를 찾지 못함")

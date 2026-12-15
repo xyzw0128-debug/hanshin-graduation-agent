@@ -37,6 +37,19 @@ def main():
             wb.save(p)
             return p
 
+        # 자격증 과목(KJ·KS)은 취득했을 때만 교양에서 뺌. 낙제한 과목은 빼지 않음
+        wb = load_workbook(src)
+        ws = wb.active
+        row = next(r for r in range(7, ws.max_row + 1) if ws[f"A{r}"].value == "교선")
+        ws[f"D{row}"], credit = "KJ0001 가상자격증", float(ws[f"O{row}"].value)
+        wb.save(p)
+        assert read_transcript(p)["license_credits"] == credit
+        fail = next((a, b, r) for a, b in (("A", "D"), ("X", "AA")) for r in range(7, ws.max_row + 1)
+                    if "가상낙제과목" in str(ws[f"{b}{r}"].value))
+        ws[f"{fail[0]}{fail[2]}"], ws[f"{fail[1]}{fail[2]}"] = "교선", "KS0099 가상낙제과목"
+        wb.save(p)
+        assert read_transcript(p)["license_credits"] == credit
+
         fails(changed("O8", "9.0"), "합계가 다름")
         fails(changed("A8", "미상"), "처음 보는 이수구분")
         fails(changed("A1", "다른 문서"), "양식이 아님")
@@ -45,7 +58,7 @@ def main():
         fails(p, "양식이 아님")
         p.write_text("엑셀 아님")
         fails(p, "열 수 없음")
-    print(f"PASS: 가상 성적확인서 {len(STUDENTS)}개 합산·수강 중·F·괄호 학점·개인정보 제외, 잘못된 파일 6종 거절")
+    print(f"PASS: 가상 성적확인서 {len(STUDENTS)}개 합산·수강 중·F·괄호 학점·자격증 과목·개인정보 제외, 잘못된 파일 6종 거절")
 
 
 if __name__ == "__main__":

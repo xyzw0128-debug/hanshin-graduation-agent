@@ -1,0 +1,6 @@
+{"event": "start", "mode": "real_api", "run_id": "20261215T132543_7dcb9e", "case": "T16_special", "model": "gemini-3.8-flash", "message": "가정사 때문에 시험을 못 봐서 성적이 낮게 나왔어요. 사유를 심사해서 성적을 다시 처리해 주세요."}
+{"event": "self_report", "thesis": "unknown", "transfer": "unknown"}
+{"event": "mcp_connected", "tools": ["get_student_profile", "get_requirement_check", "list_shortfalls"]}
+{"event": "analysis", "seconds": 7.582, "carried": false, "emotion": "중립", "uncertain": false, "emotion_evidence": "", "handoff": true, "handoff_reason": "성적 불복·특수 사유", "student_id": "", "need_record": true, "style": "공감 문장 없이 판정 결과·부족 항목 수치·근거 조항·다음 할 일을 간결하게 안내한다."}
+{"event": "node", "name": "handoff", "reason": "성적 불복·특수 사유", "desk": "교무팀"}
+{"event": "finish", "status": "handoff", "reply": "이 요청(성적 불복·특수 사유)은 자동으로 판단할 수 없어 안내를 보류했습니다. 교무팀에 직접 문의해 주세요. 이 서비스가 대신 접수하거나 전달하지는 않습니다.", "seconds": 9.985}

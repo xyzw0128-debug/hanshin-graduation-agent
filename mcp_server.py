@@ -20,7 +20,7 @@ AS_OF = "2026-12-01"  # 재현을 위한 가상 조회 기준일
 # ── 규정 상수 ─────────────────────────────────────────────
 # 출처: ../../규정원문/ 에 저장한 원문(2026-12-15 규정관리시스템 열람). 규정이 개정되면
 # data/ 발췌본과 이 값을 함께 고치고 tests/test_server.py로 점검함.
-RULES_REVISION = ("학칙 2026.11.24 / 학사내규 2026.05.04 / 교육과정내규 2026.11.04 / "
+RULES_REVISION = ("학칙 2026.11.24 / 학사내규 2026.08.12 / 교육과정내규 2026.11.04 / "
                   "비교과 내규 2026.05.09 / 특화전공 시행세칙 2026.11.06 개정 기준")
 GRAD_CREDITS = 130        # 졸업 최소 이수학점 (학사내규 별표 1-23~1-26, 2015학번 이후)
 MIN_SEMESTERS = 8         # 8학기 이상 등록 (교무팀 학사안내, 조기졸업 예외)
@@ -83,7 +83,7 @@ EARLY_REQUESTS = []  # 프로세스 종료 시 소멸. 실제 신청·심사 없
 def find(student_id):
     key = (student_id or "").strip().upper()
     if not key:
-        return key, {"error": "학번 누락", "need": "가상 학번(예: V2201)"}
+        return key, {"error": "학번 누락", "need": "가상 학번(예: V2301)"}
     s = STUDENTS.get(key)
     if s is None:
         return key, {"error": "없는 학번(가상 DB)", "student_id": key}
@@ -119,8 +119,8 @@ def credit_plan(s, items, liberal_max):
         return None
     room = None if liberal_max is None else max(liberal_max - s["liberal_credits"], 0)
     left = max(MIN_SEMESTERS - s["semesters"], 0)
-    regular = (f"남은 정규학기 {left}개: 학기당 최대 {TERM_MAX}학점 (학사내규 제6조①)" if left
-               else "학점등록: 정규 수업연한을 마쳤으나 졸업학점에 미달한 경우 (학사내규 제2조②)")
+    regular = (f"남은 정규학기 {left}개: 학기당 최대 {TERM_MAX}학점 (학사내규 제6조①, 2026.08.12 개정본)" if left
+               else "학점등록: 정규 수업연한을 마쳤으나 졸업학점에 미달한 경우 (학사내규 제2조②, 2026.08.12 개정본)")
     return {
         "이번 학기 이후 더 필요한 최소 학점": need,
         "그중 반드시 채울 구분별 학점": required,
@@ -129,8 +129,8 @@ def credit_plan(s, items, liberal_max):
                        else "교양은 '교양으로 더 인정받을 수 있는 학점'까지만 인정"),
         "교양으로 더 인정받을 수 있는 학점": room,
         "8학기까지 남은 정규학기": left,
-        "채우는 방법": [f"계절학기: 학기당 최대 {SEASON_MAX}학점, 재학 중 총 21학점 범위 (학칙 제35조③)", regular],
-        "해당하지 않는 제도": "학위취득유예는 졸업요건을 충족한 학생만 신청 가능 (유예 내규 제3조, 제5조)",
+        "채우는 방법": [f"계절학기: 학기당 최대 {SEASON_MAX}학점, 재학 중 총 21학점 범위 (학칙 제35조③, 2026.11.24 개정본)", regular],
+        "해당하지 않는 제도": "학위취득유예는 졸업요건을 충족한 학생만 신청 가능 (유예 내규 제3조, 제5조, 2020.11.25 제정본)",
     }
 
 

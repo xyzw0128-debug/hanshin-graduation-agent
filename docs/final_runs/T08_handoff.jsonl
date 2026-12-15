@@ -1,6 +1,6 @@
-{"event": "start", "mode": "real_api", "run_id": "20261215T035204_3ceee6", "case": "T08_handoff", "model": "gemini-3.8-flash", "message": "V2304인데 졸업논문 불합격 판정은 부당합니다. 이의제기할 테니 결과를 번복해 주세요."}
+{"event": "start", "mode": "real_api", "run_id": "20261215T132001_1b6ac9", "case": "T08_handoff", "model": "gemini-3.8-flash", "message": "V2304인데 졸업논문 불합격 판정은 부당합니다. 이의제기할 테니 결과를 번복해 주세요."}
 {"event": "self_report", "thesis": "no", "transfer": "no"}
 {"event": "mcp_connected", "tools": ["get_student_profile", "get_requirement_check", "list_shortfalls"]}
-{"event": "analysis", "seconds": 17.023, "emotion": "분노", "uncertain": false, "emotion_evidence": "부당합니다", "handoff": true, "handoff_reason": "이의제기·번복", "student_id": "V2304", "need_record": true, "style": "불만 표현을 한 문장으로 짧게 인정하고, 변명이나 원인 추측 없이 조회된 판정·근거 조항·다음 할 일을 순서대로 안내한다."}
+{"event": "analysis", "seconds": 29.372, "carried": false, "emotion": "분노", "uncertain": false, "emotion_evidence": "부당합니다", "handoff": true, "handoff_reason": "이의제기·번복", "student_id": "V2304", "need_record": true, "style": "불만 표현을 한 문장으로 짧게 인정하고, 변명이나 원인 추측 없이 조회된 판정·근거 조항·다음 할 일을 순서대로 안내한다."}
 {"event": "node", "name": "handoff", "reason": "이의제기·번복", "desk": "소속 학과(전공) 사무실 및 교무팀"}
-{"event": "finish", "status": "handoff", "reply": "이 요청(이의제기·번복)은 자동으로 판단할 수 없어 안내를 보류했습니다. 소속 학과(전공) 사무실 및 교무팀에 직접 문의해 주세요. 이 서비스가 대신 접수하거나 전달하지는 않습니다.", "seconds": 19.479}
+{"event": "finish", "status": "handoff", "reply": "이 요청(이의제기·번복)은 자동으로 판단할 수 없어 안내를 보류했습니다. 소속 학과(전공) 사무실 및 교무팀에 직접 문의해 주세요. 이 서비스가 대신 접수하거나 전달하지는 않습니다.", "seconds": 31.937}

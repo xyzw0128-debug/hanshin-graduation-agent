@@ -40,7 +40,8 @@ class State(TypedDict):
     emotion_evidence: str
     handoff: bool
     handoff_reason: str  # 이관 유형 또는 "해당 없음"
-    student_id: str  # 원문에서 코드로 추출한 가상 학번. 없으면 빈 문자열
+    last_student_id: str  # 대화 화면이 기억한 앞 질문의 학번. 한 건씩 실행할 때는 없음
+    student_id: str  # 원문에서 코드로 추출하거나 이어 쓴 가상 학번. 없으면 빈 문자열
     need_record: bool
     style: str
     facts: str
@@ -109,10 +110,16 @@ def build_graph(analyzer, investigate, writer, log):
         style = config.UNCERTAIN_STYLE if r.uncertain else config.STYLE_RULES[r.emotion]
         if r.handoff_reason != config.NO_HANDOFF and r.handoff_reason not in config.HANDOFF_ROUTES:
             raise ValueError("이관 유형에 대응하는 HANDOFF_ROUTES가 없음")
+        # 학번 없이 본인 기록을 물을 때만 앞 질문의 학번을 이어 씀. 규정 질문·이관 요청에는 쓰지 않음
+        student_id = find_student_id(s["message"])
+        carried = (not student_id and r.need_record and r.handoff_reason == config.NO_HANDOFF
+                   and s.get("last_student_id", ""))
         values = dict(emotion=r.emotion, uncertain=r.uncertain, emotion_evidence=r.evidence,
                       handoff=r.handoff_reason != config.NO_HANDOFF, handoff_reason=r.handoff_reason,
-                      student_id=find_student_id(s["message"]), need_record=r.need_record, style=style)
-        log.emit("analysis", seconds=round(perf_counter()-start, 3), **values)
+                      student_id=student_id or carried or "", need_record=r.need_record, style=style)
+        log.emit("analysis", seconds=round(perf_counter()-start, 3), carried=bool(carried), **values)
+        if carried:
+            values["message"] = f"학번은 {carried}입니다. {s['message']}"
         return values
 
     async def handoff(s):
@@ -176,7 +183,7 @@ async def create_runtime(log, answers=None):
     Analysis = create_model(
         "Analysis",
         emotion=(Literal[tuple(config.EMOTIONS)], Field(description="텍스트에 나타난 감정의 작업용 분류. 중립은 명확한 감정 표현이 관찰되지 않음")),
-        uncertain=(bool, Field(description="문맥이 부족하거나 단서가 상충해 감정 추정이 불확실하면 true. 중립과 별개")),
+        uncertain=(bool, Field(description="감정 단서가 서로 어긋나 하나로 정하기 어려우면 true. 예: 웃음과 체념이 섞임, 빈정거림일 수 있음, 말끝을 흐려 기대인지 걱정인지 모름. 감정을 직접 말했거나(불안해요, 화가 나요) 감정 표현이 없는 문장이면 false")),
         evidence=(str, Field(description="원문에서 짧게 인용한 감정 표현. 명확한 표현이 없으면 빈 문자열")),
         handoff_reason=(Literal[(*config.HANDOFF_ROUTES, config.NO_HANDOFF)], Field(description=config.HANDOFF_RULE)),
         need_record=(bool, Field(description=config.NEED_RECORD_RULE)),
